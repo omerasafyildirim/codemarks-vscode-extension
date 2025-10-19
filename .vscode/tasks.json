@@ -1,0 +1,40 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "npm: watch",
+      "type": "npm",
+      "script": "watch",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "esbuild",
+        "applyTo": "closedDocuments",
+        "pattern": [
+          {
+            "regexp": "^(.*):(\\d+):(\\d+):\\s+error:\\s+(.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 4
+          }
+        ],
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "[Ww]atching for changes",
+          "endsPattern": "[Ww]atching for changes"
+        }
+      },
+      "group": "build",
+      "presentation": {
+        "reveal": "never"
+      }
+    },
+    {
+      "label": "npm: build",
+      "type": "npm",
+      "script": "build",
+      "problemMatcher": [],
+      "group": "build"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "name": "codemarks",
+  "displayName": "Codemarks",
+  "description": "Mark sections, region folding, configurable borders, and styled labels for faster code navigation.",
+
+  "version": "1.0.0",
+  "icon": "res/icon.jpg",
+  "publisher": "omerasafyildirim",
+  "author": "Ömer Asaf Yıldırım",
+  "license": "AGPL-3.0-only",
+  "type": "commonjs",
+  "main": "./dist/extension.js",
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "mark",
+    "// MARK:",
+    "swift mark",
+    "swift-style",
+    "mark sections",
+    "region",
+    "region folding",
+    "fold",
+    "folding",
+    "code folding",
+    "section",
+    "comment",
+    "typescript",
+    "javascript",
+    "tsx",
+    "jsx",
+    "react"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/omerasafyildirim/codemarks-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/omerasafyildirim/codemarks-vscode/issues"
+  },
+  "homepage": "https://github.com/omerasafyildirim/codemarks-vscode#readme",
+  
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "activationEvents": [
+    "onLanguage:typescriptreact",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:javascript"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "codemarks.toggle",
+        "title": "Codemarks: Toggle Highlighting"
+      }
+    ],
+    "configuration": {
+      "title": "Codemarks",
+      "properties": {
+        "codemarks.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable highlighting for comment lines containing // MARK:."
+        },
+        "codemarks.borderColor": {
+          "type": "string",
+          "default": "",
+          "description": "Optional override for the border color (accepts CSS color values)."
+        },
+        "codemarks.labelColor": {
+          "type": "string",
+          "default": "",
+          "description": "Optional override for the `// MARK:` prefix color (accepts CSS color values)."
+        },
+        "codemarks.labelFontWeight": {
+          "type": "string",
+          "default": "bold",
+          "description": "Optional override for the `// MARK:` prefix font weight (e.g. bold, normal, 600)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "npm run esbuild:build",
+    "compile": "npm run esbuild:build",
+    "watch": "npm run esbuild:watch",
+    "esbuild:build": "node esbuild.config.mjs",
+    "esbuild:watch": "node esbuild.config.mjs --watch",
+    "tailwind:build": "tailwindcss -i src/style/globals.css -o dist/app.css --minify",
+    "tailwind:watch": "tailwindcss -i src/style/globals.css -o dist/app.css --watch",
+    "format": "prettier --write \"{src,*.{json,md}}\"",
+    "format:check": "prettier --check \"{src,*.{json,md}}\""
+  },
+  "devDependencies": {
+    "@jest/globals": "^30.1.2",
+    "@tailwindcss/cli": "^4.1.13",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^20.19.17",
+    "@types/react": "^19.1.14",
+    "@types/react-dom": "^19.1.9",
+    "@types/vscode": "^1.90.0",
+    "@typescript-eslint/eslint-plugin": "^8.44.0",
+    "@typescript-eslint/parser": "^8.44.0",
+    "@vscode/l10n-dev": "^0.0.35",
+    "esbuild": "^0.25.10",
+    "esbuild-plugin-tsconfig-paths": "^1.0.1",
+    "eslint": "^9.35.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "globals": "^16.4.0",
+    "jest": "^29.7.0",
+    "jest-util": "^29.7.0",
+    "npm-run-all": "^4.1.5",
+    "prettier": "^3.6.2",
+    "rimraf": "^5.0.10",
+    "tailwindcss": "^4.1.13",
+    "ts-jest": "^29.4.3",
+    "ts-node": "^10.9.2",
+    "tslib": "^2.6.2",
+    "typescript": "^5.6.2"
+  },
+  "dependencies": {
+    "@vscode/l10n": "^0.0.18",
+    "@vscode/vsce": "^3.6.2",
+    "license": "^1.0.3",
+    "uuid": "^11.1.0",
+    "vaul": "^1.1.2",
+    "zod": "^4.1.11"
+  }
+}
